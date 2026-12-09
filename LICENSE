@@ -1,0 +1,18 @@
+Copyright (c) 2026 — Fundação de Arquitetura de IA / Metodologia Engineering
+Material elaborado no contexto do projeto TRANSPETRO.
+
+USO INTERNO / RESTRITO
+
+Este repositório e seus artefatos (código, textos, diagramas e marcas incorporadas)
+destinam-se a comunicação, alinhamento e demonstração da Fundação de Arquitetura
+de IA. Não constitui software de produção, parecer de homologação nem licença de
+produtos de terceiros (incluindo Microsoft / Azure).
+
+É vedado, sem autorização prévia por escrito dos titulares:
+
+- redistribuir publicamente o código ou builds com branding TRANSPETRO;
+- apresentar o simulador como sistema oficial em operação;
+- incluir neste repositório dados reais, credenciais ou segredos.
+
+Marcas e nomes de produtos citados pertencem aos respectivos titulares e são
+usados apenas de forma ilustrativa.

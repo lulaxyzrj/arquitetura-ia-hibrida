@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Simulador 3D conceitual da jornada de usuário e agente na arquitetura de IA híbrida nuvem/on-premises da TRANSPETRO (DR-ARQIA-0001/0002/0003/0004/0005). Dados simulados, layout ilustrativo."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d1117'/%3E%3Crect x='2' y='2' width='12' height='12' rx='2' fill='%23008543'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%2322d3ee'/%3E%3C/svg%3E"
+    />
+    <title>Arquitetura de IA Híbrida</title>
+    <style>
+      #file-help {
+        box-sizing: border-box;
+        color: #e6eaf0;
+        background: #0d1117;
+        min-height: 100vh;
+        margin: 0;
+        padding: 32px 24px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.55;
+        display: none;
+      }
+      #file-help h1 {
+        margin: 0 0 8px;
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+      #file-help p {
+        color: #9aa7b8;
+        max-width: 44rem;
+        margin: 0 0 12px;
+      }
+      #file-help pre {
+        color: #c9d4e3;
+        background: #161b22;
+        border: 1px solid #2a3441;
+        border-radius: 6px;
+        margin: 16px 0;
+        padding: 14px 16px;
+        font-size: 13px;
+        overflow-x: auto;
+      }
+      #file-help strong {
+        color: #e6eaf0;
+      }
+      html.file-protocol #app {
+        display: none !important;
+      }
+      html.file-protocol #file-help {
+        display: block;
+      }
+    </style>
+    <script>
+      if (location.protocol === 'file:') {
+        document.documentElement.classList.add('file-protocol');
+      }
+    </script>
+  </head>
+  <body>
+    <div id="file-help" role="alert">
+      <h1>Abra pelo servidor local, não pelo arquivo</h1>
+      <p>
+        Você abriu esta página com <strong>file://</strong> (duplo clique no <code>index.html</code>).
+        Navegadores modernos <strong>bloqueiam módulos JavaScript</strong> nesse modo — por isso a tela ficaria em branco.
+      </p>
+      <p>No terminal, dentro da pasta <strong>apps/hybrid-journey-3d</strong>:</p>
+      <pre>npm install
+npm run dev</pre>
+      <p>Depois abra o endereço que o Vite mostrar (em geral <strong>http://127.0.0.1:5173</strong>).</p>
+      <p>Para a versão compilada:</p>
+      <pre>npm run build
+npm run preview</pre>
+      <p>Em geral <strong>http://127.0.0.1:4173</strong>. Detalhes no <strong>README.md</strong>.</p>
+    </div>
+
+    <div class="app" id="app">
+      <header class="topbar" id="topbar"></header>
+
+      <aside class="panel left" id="controls" aria-label="Controles da simulação"></aside>
+
+      <main class="stage" id="stage">
+        <div id="scene"></div>
+        <nav class="view-switch" id="view-switch" aria-label="Visões do app">
+          <button type="button" data-app-view="arquitetura">Arquitetura</button>
+          <button type="button" data-app-view="democratizacao">Democratização do Desenvolvimento de Aplicações</button>
+          <button type="button" data-app-view="combinada">Visão combinada</button>
+        </nav>
+        <nav class="journey-switch" id="journey-switch" aria-label="Seletor de demandas" hidden>
+          <span>Demanda</span>
+          <button type="button" data-case="N">Conduzida pelo Negócio</button>
+          <button type="button" data-case="A">Apoio da TI</button>
+          <button type="button" data-case="T">Conduzida por TI</button>
+        </nav>
+        <div class="view-demo" id="view-demo" hidden>
+          <p class="view-kicker">Fluxo de democratização</p>
+          <h2>Do problema ao acompanhamento</h2>
+          <p class="view-lead">
+            A pessoa chega com um problema. Usa o que já existe, pede para construírem ou faz sozinha.
+            A mesma arquitetura sustenta a democratização e os projetos de IA.
+          </p>
+          <ol class="demo-flow">
+            <li>
+              <span>1</span>
+              <strong>Problema</strong>
+              <p>Ela enxerga o problema e o ponto de partida.</p>
+            </li>
+            <li>
+              <span>2</span>
+              <strong>Ferramentas</strong>
+              <p>O que já está disponível para escolher com ela.</p>
+            </li>
+            <li>
+              <span>3</span>
+              <strong>Três caminhos</strong>
+              <p>Usar o que existe, pedir para fazer ou fazer sozinha.</p>
+            </li>
+            <li>
+              <span>4</span>
+              <strong>Risco</strong>
+              <p>A solução é avaliada antes de liberar ambiente.</p>
+            </li>
+            <li>
+              <span>5</span>
+              <strong>Ambiente</strong>
+              <p>Licença, GitHub, catálogo de dados, custo e acesso. A aplicação é dela. A infra, não.</p>
+            </li>
+            <li>
+              <span>6</span>
+              <strong>Acompanhamento</strong>
+              <p>Segurança, governança e custo. Consultoria não é suporte do sistema dela.</p>
+            </li>
+          </ol>
+          <div class="demo-paths" aria-label="Três caminhos">
+            <article>
+              <strong>Usar o que existe</strong>
+              <p>Segue com ferramenta e caminho já homologados.</p>
+            </article>
+            <article>
+              <strong>Pedir para construir</strong>
+              <p>O pedido passa pelas regras e vira entrega da engenharia.</p>
+            </article>
+            <article>
+              <strong>Fazer sozinha</strong>
+              <p>Copilot Studio ou ambiente de vibe coding, em contêiner, com esteira, LLM e orientação de dados.</p>
+            </article>
+          </div>
+          <p class="view-foot">
+            Container, esteira e monitoração de infra ficam de fora: já existem. O que esta visão sustenta é o consumo de modelo, o dado, o MCP e o custo.
+          </p>
+        </div>
+        <div class="stage-top" id="stage-top"></div>
+        <div class="stage-cams" id="stage-cams"></div>
+        <div class="stage-note" id="stage-note"></div>
+        <div class="fallback" id="fallback" hidden>
+          <h2>Visualização 3D indisponível</h2>
+          <p>
+            Este navegador não disponibilizou WebGL, ou o contexto gráfico foi perdido. A cena 3D não pode ser exibida,
+            mas a simulação, o roteamento híbrido, os indicadores e os painéis continuam funcionando ao lado.
+          </p>
+          <p>
+            Para ver o simulador 3D: habilite a aceleração de hardware do navegador, atualize o driver de vídeo ou use uma
+            versão recente de Chrome, Edge ou Firefox. Depois, recarregue a página.
+          </p>
+          <div class="fallback-diagram" id="fallback-diagram"></div>
+          <button class="btn primary" id="fallback-reload" type="button">Recarregar a página</button>
+        </div>
+      </main>
+
+      <aside class="panel right" id="side" aria-label="Telemetria e detalhes"></aside>
+
+      <footer class="bottombar" id="bottom"></footer>
+    </div>
+
+    <noscript>
+      <p style="padding: 24px; color: #e6eaf0; font-family: sans-serif">
+        Este simulador precisa de JavaScript habilitado.
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
